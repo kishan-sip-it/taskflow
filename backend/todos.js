@@ -3,11 +3,11 @@ import { createTodo, deleteTodo, listTodos, updateTodo } from "./store.js";
 
 const router = express.Router();
 
-router.get("/", (_req, res) => {
-  res.json(listTodos());
+router.get("/", async (_req, res) => {
+  res.json(await listTodos());
 });
 
-router.post("/", (req, res) => {
+router.post("/", async (req, res) => {
   const title = typeof req.body?.title === "string"
     ? req.body.title.trim()
     : typeof req.body?.text === "string"
@@ -18,10 +18,10 @@ router.post("/", (req, res) => {
     return res.status(400).json({ error: "Task title is required." });
   }
 
-  return res.status(201).json(createTodo({ ...req.body, title }));
+  return res.status(201).json(await createTodo({ ...req.body, title }));
 });
 
-router.patch("/:id", (req, res) => {
+router.patch("/:id", async (req, res) => {
   const id = Number(req.params.id);
 
   if (!Number.isInteger(id)) {
@@ -61,20 +61,20 @@ router.patch("/:id", (req, res) => {
     return res.status(400).json({ error: "Invalid task priority." });
   }
 
-  const todo = updateTodo(id, changes);
+  const todo = await updateTodo(id, changes);
   if (!todo) return res.status(404).json({ error: "Task not found." });
 
   return res.json(todo);
 });
 
-router.delete("/:id", (req, res) => {
+router.delete("/:id", async (req, res) => {
   const id = Number(req.params.id);
 
   if (!Number.isInteger(id)) {
     return res.status(400).json({ error: "Task id must be an integer." });
   }
 
-  if (!deleteTodo(id)) {
+  if (!(await deleteTodo(id))) {
     return res.status(404).json({ error: "Task not found." });
   }
 
