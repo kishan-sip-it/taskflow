@@ -1,5 +1,5 @@
 {
-  "name": "groovy-day-02-todo-backend",
+  "name": "taskflow-backend",
   "version": "1.0.0",
   "private": true,
   "type": "module",
