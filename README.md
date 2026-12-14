@@ -43,7 +43,7 @@ PROMPTS.md
 .gitignore
 ```
 
-The backend uses simple in-memory storage. No database is used.
+Locally, the backend uses simple in-memory storage (no database). When `DATABASE_URL` is set, as on the live Vercel deployment, tasks are stored in Postgres (Neon).
 
 ## AI Prompt Log
 
@@ -146,6 +146,13 @@ The application should then be available at:
 - Backend health check: `http://localhost:4000/api/health`
 
 The Vite development server proxies `/api` requests to the Node backend.
+
+## Live Deployment
+
+Live at https://groovy-day-02-todo-app.vercel.app (Vercel, auto-deploys on push to `main`).
+
+- `vercel.json` builds `frontend/` as static files and serves the Express app from `backend/app.js` as a Vercel Function at `/api/*` (entry: `api/index.js`).
+- Tasks persist in a Neon Postgres database. Vercel provides `DATABASE_URL` through the Neon integration; the `todos` table is created and seeded on first request.
 
 ## Required Day 2 Verification
 
