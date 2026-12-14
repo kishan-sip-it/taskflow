@@ -1,4 +1,6 @@
-# Groovy Day 02 — TODO App
+# TaskFlow
+
+A task workspace built with React + Node.js (Express), saving tasks in PostgreSQL on the live site. Started as Day 2 of the AI-First Engineer journey (formerly `groovy-day-02-todo-app`).
 
 > **READ THIS FIRST:** This repository is the Day 2 runnable application. Use this README for install, run, verification, and feature navigation.
 
@@ -149,7 +151,7 @@ The Vite development server proxies `/api` requests to the Node backend.
 
 ## Live Deployment
 
-Live at https://groovy-day-02-todo-app.vercel.app (Vercel, auto-deploys on push to `main`).
+Live at https://taskflow-kishan.vercel.app (Vercel, auto-deploys on push to `main`).
 
 - `vercel.json` builds `frontend/` as static files and serves the Express app from `backend/app.js` as a Vercel Function at `/api/*` (entry: `api/index.js`).
 - Tasks persist in a Neon Postgres database. Vercel provides `DATABASE_URL` through the Neon integration; the `todos` table is created and seeded on first request.

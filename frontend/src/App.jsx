@@ -37,7 +37,7 @@ function Navbar({ page, setPage }) {
   return (
     <nav className="navbar">
       <div className="nav-left">
-        <div className="brand">TaskFlow<span>Pro</span></div>
+        <div className="brand">TaskFlow</div>
         <div className="nav-items">
           {navItems.map((item) => (
             <button
@@ -263,7 +263,7 @@ function Dashboard({ tasks, setPage }) {
   return (
     <div className="content-shell">
       <div className="page-head">
-        <div><h1>Dashboard</h1><p>TaskFlowPro-style overview for your React + Node workspace.</p></div>
+        <div><h1>Dashboard</h1><p>An overview of your tasks.</p></div>
         <button className="primary-btn" onClick={() => setPage("kanban")}>Open Board</button>
       </div>
 
@@ -327,8 +327,8 @@ function Profile({ tasks }) {
         <div className="profile-stats"><div><strong>{tasks.length}</strong><span>Total Tasks</span></div><div><strong>{done}</strong><span>Completed</span></div><div><strong>{inProgress}</strong><span>In Progress</span></div><div><strong>{tasks.length ? `${Math.round(done / tasks.length * 100)}%` : "0%"}</strong><span>Rate</span></div></div>
       </section>
       <section className="panel">
-        <div className="panel-title">Day 2 Stack</div>
-        <div className="stack-grid"><span>React</span><span>Node.js</span><span>Express</span><span>Vite</span><span>REST API</span><span>In-memory state</span></div>
+        <div className="panel-title">Tech stack</div>
+        <div className="stack-grid"><span>React</span><span>Node.js</span><span>Express</span><span>Vite</span><span>REST API</span><span>PostgreSQL (Neon)</span></div>
       </section>
     </div>
   );
@@ -380,7 +380,7 @@ export default function App() {
   return (
     <div className="app-shell">
       <Navbar page={page} setPage={setPage} />
-      {loading ? <div className="loading-screen">Loading TaskFlowPro...</div> : (
+      {loading ? <div className="loading-screen">Loading TaskFlow...</div> : (
         <>
           {page === "dashboard" && <Dashboard tasks={tasks} setPage={setPage} />}
           {page === "kanban" && <KanbanBoard tasks={tasks} onCreate={createTask} onUpdate={updateTask} onDelete={removeTask} setToast={setToast} />}
